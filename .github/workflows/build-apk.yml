@@ -21,9 +21,9 @@ jobs:
 
       - name: Build Web & Setup Capacitor
         run: |
-          npm install
-          npm run build
-          npm install @capacitor/core @capacitor/cli @capacitor/android
+          npm install --legacy-peer-deps
+          npx vite build --base=./
+          npm install @capacitor/core @capacitor/cli @capacitor/android --legacy-peer-deps
           npx cap init "MyGame" "com.mygame.app" --web-dir=dist
           npx cap add android
 
